@@ -3,7 +3,7 @@ edition = "2023";
 package com.iabtechlab.bidstream.mutation.v1;
 
 // Import OpenRTB definitions for BidRequest and BidResponse
-import "com/iabtechlab/openrtb/v2.6/openrtb.proto";
+import "com/iabtechlab/openrtb/v2/openrtb.proto";
 
 // Import Privacy Context Extension
 import "privacy_context.proto";
@@ -105,7 +105,8 @@ message Mutation {
     // Metrics or telemetry data
     MetricsPayload metrics = 103;
 
-    // Content data
+    // Content data (also used by ADD_EMBEDDINGS;
+    // each segment must include ext.aa — see OpenRTB Segment.ext.aa)
     DataPayload content_data = 104;
 
     // Privacy validation result
@@ -152,8 +153,9 @@ enum Intent {
   // Add extended content IDs
   ADD_CIDS = 8;
 
-  // Validate privacy context and enforce constraints
-  VALIDATE_PRIVACY = 9;
+  // Add Agentic Audiences embeddings to BidRequest.user.data segments
+  // Uses DataPayload (content_data); each segment must include ext.aa
+  ADD_EMBEDDINGS = 9;
 
   // More intents can be added in the future
 
