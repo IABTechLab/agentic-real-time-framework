@@ -11,6 +11,7 @@ path = "src/main.rs"
 [dependencies]
 rustc-hash = "2.1.1"
 tonic = "0.14.2"
+tonic-health = "0.14.2"
 tonic-prost = "0.14.2"
 tonic-prost-build = "0.14.2"
 hyper = { version = "0.14.32", features = ["http1", "server", "tcp"] }
