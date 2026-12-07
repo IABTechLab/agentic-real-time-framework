@@ -357,39 +357,31 @@ readinessProbe:
 
 ### Prerequisites
 
-- Go 1.22+
-- Protocol Buffers compiler (`protoc`)
-- protoc-gen-go and protoc-gen-go-grpc plugins
-- Docker (for containerized deployment)
+- Go 1.23+
+- Docker (for `make generate` and containerized deployment)
 
-### Build Commands
+The generated protobuf Go code is committed under `pkg/`, so `protoc` is only needed to regenerate it, and `make generate` runs a pinned protoc toolchain in Docker.
 
-| Command | Description |
-|---------|-------------|
-| `make deps` | Download Go dependencies |
-| `make generate` | Generate protobuf Go code |
-| `make build` | Build server binary |
-| `make test` | Run unit tests |
-| `make test-coverage` | Run tests with coverage report |
-| `make lint` | Run linter |
-| `make clean` | Remove build artifacts |
-
-### Run Commands
+### Repository Commands (run from the repository root)
 
 | Command | Description |
 |---------|-------------|
-| `make run` | Run server locally |
-| `make docker-build` | Build Docker image |
-| `make docker-run` | Run Docker container |
-| `make docker-compose-up` | Start with docker-compose |
-| `make docker-compose-down` | Stop docker-compose services |
+| `make generate` | Regenerate `pkg/` from `proto/` with the pinned toolchain |
+| `make check-generated` | Regenerate and fail if `pkg/` differs from what is committed |
+| `make go-check` | `go build`, `go vet` and `go test` for `pkg/` and `examples/golang` |
+| `make go-check-docker` | Same as `go-check`, inside `golang:1.23-bookworm` |
+| `make verify-openrtb` | Check the vendored OpenRTB proto against its pinned checksum |
 
-### Testing Commands
+### Example Commands (run with `make -C examples/golang <target>`)
 
 | Command | Description |
 |---------|-------------|
-| `make grpc-test` | Test gRPC endpoint with grpcurl |
-| `make health-check` | Check health endpoints with curl |
+| `build` | Build the `artf-agent` binary |
+| `test` | Run unit tests |
+| `run-all` | Run with gRPC, MCP and Web UI enabled |
+| `run-grpc` / `run-mcp` / `run-web` | Run a single interface |
+| `docker-build` | Build the Docker image |
+| `docker-run-all` | Run the Docker image with all interfaces enabled |
 
 ---
 

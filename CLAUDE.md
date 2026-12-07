@@ -91,8 +91,13 @@ service RTBExtensionPoint {
 ## Development Commands
 
 ```bash
-# Generate protobuf files from the shared schema
+# Regenerate pkg/ from proto/ with the pinned toolchain (Docker), then
+# confirm there is no drift; commit pkg/ with any proto change
 make generate
+make check-generated
+
+# Build, vet and test pkg/ and examples/golang
+make go-check
 
 # Build the agent service
 make -C examples/golang build

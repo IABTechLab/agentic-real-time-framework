@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generated:
+    name: Generated code matches protos
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Vendored OpenRTB proto matches its pinned release
+        run: make verify-openrtb
+
+      # Builds tools/protoc (pinned protoc + plugins), regenerates pkg/ and
+      # fails on any diff or untracked file.
+      - name: Regenerate Go bindings and check for drift
+        run: make check-generated
+
+  go:
+    name: Go build, vet, test (${{ matrix.go }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # 1.23.x is the minimum in go.mod; stable catches upcoming breakage.
+        go: ["1.23.x", "stable"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache-dependency-path: |
+            pkg/go.sum
+            examples/golang/go.sum
+
+      - name: Build, vet and test pkg/ and examples/golang
+        run: make go-check
+
+  example-image:
+    name: Go example Docker image
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build examples/golang/Dockerfile
+        run: docker build -f examples/golang/Dockerfile -t artf-agent:ci .
