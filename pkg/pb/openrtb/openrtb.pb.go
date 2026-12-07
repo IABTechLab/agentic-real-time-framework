@@ -4924,6 +4924,14 @@ type BidRequest_Content struct {
 	Network *BidRequest_Network `protobuf:"bytes,30,opt,name=network" json:"network,omitempty"`
 	// Details about the channel (Section 3.2.24) the content is on.
 	Channel *BidRequest_Channel `protobuf:"bytes,31,opt,name=channel" json:"channel,omitempty"`
+	// An enumeration indicating if the event is happening in real time while it
+	// is being watched where: 0 = not happening in real time (e.g., a replay),
+	// 1 = yes, happening in real time (e.g., a live sports game).
+	Realtime *int32 `protobuf:"varint,36,opt,name=realtime" json:"realtime,omitempty"`
+	// An enumeration indicating whether this broadcast is the first time the
+	// content is available to an audience where: 0 = not first time being
+	// broadcast, 1 = first time being broadcast.
+	Firstbroadcast *int32 `protobuf:"varint,37,opt,name=firstbroadcast" json:"firstbroadcast,omitempty"`
 	// NOTE: Deprecated in favor of prodq.
 	// Video quality per IAB's classification.
 	// Refer to enum com.iabtechlab.adcom.v1.ProductionQuality for values.
@@ -5187,6 +5195,20 @@ func (x *BidRequest_Content) GetChannel() *BidRequest_Channel {
 		return x.Channel
 	}
 	return nil
+}
+
+func (x *BidRequest_Content) GetRealtime() int32 {
+	if x != nil && x.Realtime != nil {
+		return *x.Realtime
+	}
+	return 0
+}
+
+func (x *BidRequest_Content) GetFirstbroadcast() int32 {
+	if x != nil && x.Firstbroadcast != nil {
+		return *x.Firstbroadcast
+	}
+	return 0
 }
 
 // Deprecated: Marked as deprecated in com/iabtechlab/openrtb/v2/openrtb.proto.
@@ -8447,7 +8469,9 @@ func (x *BidRequest_Data_Ext) GetCids() []string {
 }
 
 type BidRequest_Segment_Ext struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Agentic Audiences envelope containing the embedding and metadata.
+	Aa              *BidRequest_Segment_Ext_Aa `protobuf:"bytes,1,opt,name=aa" json:"aa,omitempty"`
 	extensionFields protoimpl.ExtensionFields
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
@@ -8483,6 +8507,94 @@ func (*BidRequest_Segment_Ext) Descriptor() ([]byte, []int) {
 	return file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDescGZIP(), []int{0, 34, 0}
 }
 
+func (x *BidRequest_Segment_Ext) GetAa() *BidRequest_Segment_Ext_Aa {
+	if x != nil {
+		return x.Aa
+	}
+	return nil
+}
+
+// This object carries the embedding vector and metadata so that buyers
+// can interpret the segment (e.g., by model or signal type) validate
+// compatibility, and use the vector for scoring or similarity operations.
+// Detailed implementation examples can be found here:
+// https://github.com/InteractiveAdvertisingBureau/openrtb/blob/main/extensions/community_extensions/agentic-audiences.md
+type BidRequest_Segment_Ext_Aa struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ver           *string                `protobuf:"bytes,1,opt,name=ver" json:"ver,omitempty"`
+	Vector        *string                `protobuf:"bytes,2,opt,name=vector" json:"vector,omitempty"`
+	Dimension     *int32                 `protobuf:"varint,3,opt,name=dimension" json:"dimension,omitempty"`
+	Model         *string                `protobuf:"bytes,4,opt,name=model" json:"model,omitempty"`
+	Type          []int32                `protobuf:"varint,5,rep,packed,name=type" json:"type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BidRequest_Segment_Ext_Aa) Reset() {
+	*x = BidRequest_Segment_Ext_Aa{}
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BidRequest_Segment_Ext_Aa) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BidRequest_Segment_Ext_Aa) ProtoMessage() {}
+
+func (x *BidRequest_Segment_Ext_Aa) ProtoReflect() protoreflect.Message {
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BidRequest_Segment_Ext_Aa.ProtoReflect.Descriptor instead.
+func (*BidRequest_Segment_Ext_Aa) Descriptor() ([]byte, []int) {
+	return file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDescGZIP(), []int{0, 34, 0, 0}
+}
+
+func (x *BidRequest_Segment_Ext_Aa) GetVer() string {
+	if x != nil && x.Ver != nil {
+		return *x.Ver
+	}
+	return ""
+}
+
+func (x *BidRequest_Segment_Ext_Aa) GetVector() string {
+	if x != nil && x.Vector != nil {
+		return *x.Vector
+	}
+	return ""
+}
+
+func (x *BidRequest_Segment_Ext_Aa) GetDimension() int32 {
+	if x != nil && x.Dimension != nil {
+		return *x.Dimension
+	}
+	return 0
+}
+
+func (x *BidRequest_Segment_Ext_Aa) GetModel() string {
+	if x != nil && x.Model != nil {
+		return *x.Model
+	}
+	return ""
+}
+
+func (x *BidRequest_Segment_Ext_Aa) GetType() []int32 {
+	if x != nil {
+		return x.Type
+	}
+	return nil
+}
+
 type BidRequest_Regs_Ext struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Callers should fill this field solely based on whether the impression
@@ -8516,7 +8628,7 @@ type BidRequest_Regs_Ext struct {
 
 func (x *BidRequest_Regs_Ext) Reset() {
 	*x = BidRequest_Regs_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[78]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8528,7 +8640,7 @@ func (x *BidRequest_Regs_Ext) String() string {
 func (*BidRequest_Regs_Ext) ProtoMessage() {}
 
 func (x *BidRequest_Regs_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[78]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8590,7 +8702,7 @@ type BidRequest_DurFloors_Ext struct {
 
 func (x *BidRequest_DurFloors_Ext) Reset() {
 	*x = BidRequest_DurFloors_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[79]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8602,7 +8714,7 @@ func (x *BidRequest_DurFloors_Ext) String() string {
 func (*BidRequest_DurFloors_Ext) ProtoMessage() {}
 
 func (x *BidRequest_DurFloors_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[79]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8635,7 +8747,7 @@ type BidResponse_Ext struct {
 
 func (x *BidResponse_Ext) Reset() {
 	*x = BidResponse_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[80]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8647,7 +8759,7 @@ func (x *BidResponse_Ext) String() string {
 func (*BidResponse_Ext) ProtoMessage() {}
 
 func (x *BidResponse_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[80]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8707,7 +8819,7 @@ const (
 
 func (x *BidResponse_SeatBid) Reset() {
 	*x = BidResponse_SeatBid{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[81]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8719,7 +8831,7 @@ func (x *BidResponse_SeatBid) String() string {
 func (*BidResponse_SeatBid) ProtoMessage() {}
 
 func (x *BidResponse_SeatBid) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[81]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8908,7 +9020,7 @@ const (
 
 func (x *BidResponse_Bid) Reset() {
 	*x = BidResponse_Bid{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[82]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8920,7 +9032,7 @@ func (x *BidResponse_Bid) String() string {
 func (*BidResponse_Bid) ProtoMessage() {}
 
 func (x *BidResponse_Bid) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[82]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9226,7 +9338,7 @@ type BidResponse_DsaResponse struct {
 
 func (x *BidResponse_DsaResponse) Reset() {
 	*x = BidResponse_DsaResponse{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[83]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9238,7 +9350,7 @@ func (x *BidResponse_DsaResponse) String() string {
 func (*BidResponse_DsaResponse) ProtoMessage() {}
 
 func (x *BidResponse_DsaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[83]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9302,7 +9414,7 @@ type BidResponse_SKAdNetworkFidelity struct {
 
 func (x *BidResponse_SKAdNetworkFidelity) Reset() {
 	*x = BidResponse_SKAdNetworkFidelity{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[84]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9314,7 +9426,7 @@ func (x *BidResponse_SKAdNetworkFidelity) String() string {
 func (*BidResponse_SKAdNetworkFidelity) ProtoMessage() {}
 
 func (x *BidResponse_SKAdNetworkFidelity) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[84]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9424,7 +9536,7 @@ type BidResponse_SKAdNetworkResponse struct {
 
 func (x *BidResponse_SKAdNetworkResponse) Reset() {
 	*x = BidResponse_SKAdNetworkResponse{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[85]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9436,7 +9548,7 @@ func (x *BidResponse_SKAdNetworkResponse) String() string {
 func (*BidResponse_SKAdNetworkResponse) ProtoMessage() {}
 
 func (x *BidResponse_SKAdNetworkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[85]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9566,7 +9678,7 @@ type BidResponse_SKOverlay struct {
 
 func (x *BidResponse_SKOverlay) Reset() {
 	*x = BidResponse_SKOverlay{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[86]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9578,7 +9690,7 @@ func (x *BidResponse_SKOverlay) String() string {
 func (*BidResponse_SKOverlay) ProtoMessage() {}
 
 func (x *BidResponse_SKOverlay) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[86]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9645,7 +9757,7 @@ type BidResponse_SeatNonBid struct {
 
 func (x *BidResponse_SeatNonBid) Reset() {
 	*x = BidResponse_SeatNonBid{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[87]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9657,7 +9769,7 @@ func (x *BidResponse_SeatNonBid) String() string {
 func (*BidResponse_SeatNonBid) ProtoMessage() {}
 
 func (x *BidResponse_SeatNonBid) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[87]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9709,7 +9821,7 @@ type BidResponse_NonBid struct {
 
 func (x *BidResponse_NonBid) Reset() {
 	*x = BidResponse_NonBid{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[88]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9721,7 +9833,7 @@ func (x *BidResponse_NonBid) String() string {
 func (*BidResponse_NonBid) ProtoMessage() {}
 
 func (x *BidResponse_NonBid) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[88]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9776,7 +9888,7 @@ type BidResponse_InterestGroupAuctionIntent struct {
 
 func (x *BidResponse_InterestGroupAuctionIntent) Reset() {
 	*x = BidResponse_InterestGroupAuctionIntent{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[89]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9788,7 +9900,7 @@ func (x *BidResponse_InterestGroupAuctionIntent) String() string {
 func (*BidResponse_InterestGroupAuctionIntent) ProtoMessage() {}
 
 func (x *BidResponse_InterestGroupAuctionIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[89]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9880,7 +9992,7 @@ const (
 
 func (x *BidResponse_InterestGroupAuctionBuyer) Reset() {
 	*x = BidResponse_InterestGroupAuctionBuyer{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[90]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9892,7 +10004,7 @@ func (x *BidResponse_InterestGroupAuctionBuyer) String() string {
 func (*BidResponse_InterestGroupAuctionBuyer) ProtoMessage() {}
 
 func (x *BidResponse_InterestGroupAuctionBuyer) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[90]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9967,7 +10079,7 @@ type BidResponse_InterestGroupAuctionSeller struct {
 
 func (x *BidResponse_InterestGroupAuctionSeller) Reset() {
 	*x = BidResponse_InterestGroupAuctionSeller{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[91]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9979,7 +10091,7 @@ func (x *BidResponse_InterestGroupAuctionSeller) String() string {
 func (*BidResponse_InterestGroupAuctionSeller) ProtoMessage() {}
 
 func (x *BidResponse_InterestGroupAuctionSeller) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[91]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10018,7 +10130,7 @@ type BidResponse_SeatBid_Ext struct {
 
 func (x *BidResponse_SeatBid_Ext) Reset() {
 	*x = BidResponse_SeatBid_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[92]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10030,7 +10142,7 @@ func (x *BidResponse_SeatBid_Ext) String() string {
 func (*BidResponse_SeatBid_Ext) ProtoMessage() {}
 
 func (x *BidResponse_SeatBid_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[92]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10064,7 +10176,7 @@ type BidResponse_Bid_Ext struct {
 
 func (x *BidResponse_Bid_Ext) Reset() {
 	*x = BidResponse_Bid_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[93]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10076,7 +10188,7 @@ func (x *BidResponse_Bid_Ext) String() string {
 func (*BidResponse_Bid_Ext) ProtoMessage() {}
 
 func (x *BidResponse_Bid_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[93]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10122,7 +10234,7 @@ type BidResponse_SKAdNetworkFidelity_Ext struct {
 
 func (x *BidResponse_SKAdNetworkFidelity_Ext) Reset() {
 	*x = BidResponse_SKAdNetworkFidelity_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[94]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10134,7 +10246,7 @@ func (x *BidResponse_SKAdNetworkFidelity_Ext) String() string {
 func (*BidResponse_SKAdNetworkFidelity_Ext) ProtoMessage() {}
 
 func (x *BidResponse_SKAdNetworkFidelity_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[94]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10159,7 +10271,7 @@ type BidResponse_SKAdNetworkResponse_Ext struct {
 
 func (x *BidResponse_SKAdNetworkResponse_Ext) Reset() {
 	*x = BidResponse_SKAdNetworkResponse_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[95]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10171,7 +10283,7 @@ func (x *BidResponse_SKAdNetworkResponse_Ext) String() string {
 func (*BidResponse_SKAdNetworkResponse_Ext) ProtoMessage() {}
 
 func (x *BidResponse_SKAdNetworkResponse_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[95]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10196,7 +10308,7 @@ type BidResponse_SKOverlay_Ext struct {
 
 func (x *BidResponse_SKOverlay_Ext) Reset() {
 	*x = BidResponse_SKOverlay_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[96]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10208,7 +10320,7 @@ func (x *BidResponse_SKOverlay_Ext) String() string {
 func (*BidResponse_SKOverlay_Ext) ProtoMessage() {}
 
 func (x *BidResponse_SKOverlay_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[96]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10233,7 +10345,7 @@ type BidResponse_SeatNonBid_Ext struct {
 
 func (x *BidResponse_SeatNonBid_Ext) Reset() {
 	*x = BidResponse_SeatNonBid_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[97]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10245,7 +10357,7 @@ func (x *BidResponse_SeatNonBid_Ext) String() string {
 func (*BidResponse_SeatNonBid_Ext) ProtoMessage() {}
 
 func (x *BidResponse_SeatNonBid_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[97]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10270,7 +10382,7 @@ type BidResponse_NonBid_Ext struct {
 
 func (x *BidResponse_NonBid_Ext) Reset() {
 	*x = BidResponse_NonBid_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[98]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10282,7 +10394,7 @@ func (x *BidResponse_NonBid_Ext) String() string {
 func (*BidResponse_NonBid_Ext) ProtoMessage() {}
 
 func (x *BidResponse_NonBid_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[98]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10307,7 +10419,7 @@ type NativeRequest_Ext struct {
 
 func (x *NativeRequest_Ext) Reset() {
 	*x = NativeRequest_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[100]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10319,7 +10431,7 @@ func (x *NativeRequest_Ext) String() string {
 func (*NativeRequest_Ext) ProtoMessage() {}
 
 func (x *NativeRequest_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[100]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10368,7 +10480,7 @@ const (
 
 func (x *NativeRequest_Asset) Reset() {
 	*x = NativeRequest_Asset{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[101]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10380,7 +10492,7 @@ func (x *NativeRequest_Asset) String() string {
 func (*NativeRequest_Asset) ProtoMessage() {}
 
 func (x *NativeRequest_Asset) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[101]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10512,7 +10624,7 @@ type NativeRequest_Title struct {
 
 func (x *NativeRequest_Title) Reset() {
 	*x = NativeRequest_Title{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[102]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10524,7 +10636,7 @@ func (x *NativeRequest_Title) String() string {
 func (*NativeRequest_Title) ProtoMessage() {}
 
 func (x *NativeRequest_Title) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[102]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10593,7 +10705,7 @@ type NativeRequest_Image struct {
 
 func (x *NativeRequest_Image) Reset() {
 	*x = NativeRequest_Image{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[103]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10605,7 +10717,7 @@ func (x *NativeRequest_Image) String() string {
 func (*NativeRequest_Image) ProtoMessage() {}
 
 func (x *NativeRequest_Image) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[103]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10693,7 +10805,7 @@ type NativeRequest_Data struct {
 
 func (x *NativeRequest_Data) Reset() {
 	*x = NativeRequest_Data{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[104]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10705,7 +10817,7 @@ func (x *NativeRequest_Data) String() string {
 func (*NativeRequest_Data) ProtoMessage() {}
 
 func (x *NativeRequest_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[104]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10764,7 +10876,7 @@ type NativeRequest_EventTrackers struct {
 
 func (x *NativeRequest_EventTrackers) Reset() {
 	*x = NativeRequest_EventTrackers{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[105]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10776,7 +10888,7 @@ func (x *NativeRequest_EventTrackers) String() string {
 func (*NativeRequest_EventTrackers) ProtoMessage() {}
 
 func (x *NativeRequest_EventTrackers) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[105]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10822,7 +10934,7 @@ type NativeRequest_Asset_Ext struct {
 
 func (x *NativeRequest_Asset_Ext) Reset() {
 	*x = NativeRequest_Asset_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[106]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10834,7 +10946,7 @@ func (x *NativeRequest_Asset_Ext) String() string {
 func (*NativeRequest_Asset_Ext) ProtoMessage() {}
 
 func (x *NativeRequest_Asset_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[106]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10859,7 +10971,7 @@ type NativeRequest_Title_Ext struct {
 
 func (x *NativeRequest_Title_Ext) Reset() {
 	*x = NativeRequest_Title_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[107]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10871,7 +10983,7 @@ func (x *NativeRequest_Title_Ext) String() string {
 func (*NativeRequest_Title_Ext) ProtoMessage() {}
 
 func (x *NativeRequest_Title_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[107]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10896,7 +11008,7 @@ type NativeRequest_Image_Ext struct {
 
 func (x *NativeRequest_Image_Ext) Reset() {
 	*x = NativeRequest_Image_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[108]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10908,7 +11020,7 @@ func (x *NativeRequest_Image_Ext) String() string {
 func (*NativeRequest_Image_Ext) ProtoMessage() {}
 
 func (x *NativeRequest_Image_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[108]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10937,7 +11049,7 @@ type NativeRequest_Data_Ext struct {
 
 func (x *NativeRequest_Data_Ext) Reset() {
 	*x = NativeRequest_Data_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[109]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10949,7 +11061,7 @@ func (x *NativeRequest_Data_Ext) String() string {
 func (*NativeRequest_Data_Ext) ProtoMessage() {}
 
 func (x *NativeRequest_Data_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[109]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10981,7 +11093,7 @@ type NativeRequest_EventTrackers_Ext struct {
 
 func (x *NativeRequest_EventTrackers_Ext) Reset() {
 	*x = NativeRequest_EventTrackers_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[110]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10993,7 +11105,7 @@ func (x *NativeRequest_EventTrackers_Ext) String() string {
 func (*NativeRequest_EventTrackers_Ext) ProtoMessage() {}
 
 func (x *NativeRequest_EventTrackers_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[110]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11018,7 +11130,7 @@ type NativeResponse_Ext struct {
 
 func (x *NativeResponse_Ext) Reset() {
 	*x = NativeResponse_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[111]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11030,7 +11142,7 @@ func (x *NativeResponse_Ext) String() string {
 func (*NativeResponse_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[111]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11069,7 +11181,7 @@ type NativeResponse_Link struct {
 
 func (x *NativeResponse_Link) Reset() {
 	*x = NativeResponse_Link{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[112]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11081,7 +11193,7 @@ func (x *NativeResponse_Link) String() string {
 func (*NativeResponse_Link) ProtoMessage() {}
 
 func (x *NativeResponse_Link) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[112]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11163,7 +11275,7 @@ const (
 
 func (x *NativeResponse_Asset) Reset() {
 	*x = NativeResponse_Asset{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[113]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11175,7 +11287,7 @@ func (x *NativeResponse_Asset) String() string {
 func (*NativeResponse_Asset) ProtoMessage() {}
 
 func (x *NativeResponse_Asset) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[113]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11317,7 +11429,7 @@ type NativeResponse_Title struct {
 
 func (x *NativeResponse_Title) Reset() {
 	*x = NativeResponse_Title{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[114]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11329,7 +11441,7 @@ func (x *NativeResponse_Title) String() string {
 func (*NativeResponse_Title) ProtoMessage() {}
 
 func (x *NativeResponse_Title) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[114]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11399,7 +11511,7 @@ type NativeResponse_Image struct {
 
 func (x *NativeResponse_Image) Reset() {
 	*x = NativeResponse_Image{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[115]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11411,7 +11523,7 @@ func (x *NativeResponse_Image) String() string {
 func (*NativeResponse_Image) ProtoMessage() {}
 
 func (x *NativeResponse_Image) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[115]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11495,7 +11607,7 @@ type NativeResponse_Data struct {
 
 func (x *NativeResponse_Data) Reset() {
 	*x = NativeResponse_Data{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[116]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11507,7 +11619,7 @@ func (x *NativeResponse_Data) String() string {
 func (*NativeResponse_Data) ProtoMessage() {}
 
 func (x *NativeResponse_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[116]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11574,7 +11686,7 @@ type NativeResponse_Video struct {
 
 func (x *NativeResponse_Video) Reset() {
 	*x = NativeResponse_Video{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[117]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11586,7 +11698,7 @@ func (x *NativeResponse_Video) String() string {
 func (*NativeResponse_Video) ProtoMessage() {}
 
 func (x *NativeResponse_Video) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[117]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11649,7 +11761,7 @@ type NativeResponse_EventTracker struct {
 
 func (x *NativeResponse_EventTracker) Reset() {
 	*x = NativeResponse_EventTracker{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[118]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11661,7 +11773,7 @@ func (x *NativeResponse_EventTracker) String() string {
 func (*NativeResponse_EventTracker) ProtoMessage() {}
 
 func (x *NativeResponse_EventTracker) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[118]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11721,7 +11833,7 @@ type NativeResponse_Link_Ext struct {
 
 func (x *NativeResponse_Link_Ext) Reset() {
 	*x = NativeResponse_Link_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[119]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11733,7 +11845,7 @@ func (x *NativeResponse_Link_Ext) String() string {
 func (*NativeResponse_Link_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_Link_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[119]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11758,7 +11870,7 @@ type NativeResponse_Asset_Ext struct {
 
 func (x *NativeResponse_Asset_Ext) Reset() {
 	*x = NativeResponse_Asset_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[120]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11770,7 +11882,7 @@ func (x *NativeResponse_Asset_Ext) String() string {
 func (*NativeResponse_Asset_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_Asset_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[120]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11795,7 +11907,7 @@ type NativeResponse_Title_Ext struct {
 
 func (x *NativeResponse_Title_Ext) Reset() {
 	*x = NativeResponse_Title_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[121]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11807,7 +11919,7 @@ func (x *NativeResponse_Title_Ext) String() string {
 func (*NativeResponse_Title_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_Title_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[121]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11832,7 +11944,7 @@ type NativeResponse_Image_Ext struct {
 
 func (x *NativeResponse_Image_Ext) Reset() {
 	*x = NativeResponse_Image_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[122]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11844,7 +11956,7 @@ func (x *NativeResponse_Image_Ext) String() string {
 func (*NativeResponse_Image_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_Image_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[122]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11869,7 +11981,7 @@ type NativeResponse_Data_Ext struct {
 
 func (x *NativeResponse_Data_Ext) Reset() {
 	*x = NativeResponse_Data_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[123]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11881,7 +11993,7 @@ func (x *NativeResponse_Data_Ext) String() string {
 func (*NativeResponse_Data_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_Data_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[123]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11906,7 +12018,7 @@ type NativeResponse_Video_Ext struct {
 
 func (x *NativeResponse_Video_Ext) Reset() {
 	*x = NativeResponse_Video_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[124]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11918,7 +12030,7 @@ func (x *NativeResponse_Video_Ext) String() string {
 func (*NativeResponse_Video_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_Video_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[124]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11943,7 +12055,7 @@ type NativeResponse_EventTracker_Ext struct {
 
 func (x *NativeResponse_EventTracker_Ext) Reset() {
 	*x = NativeResponse_EventTracker_Ext{}
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[125]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11955,7 +12067,7 @@ func (x *NativeResponse_EventTracker_Ext) String() string {
 func (*NativeResponse_EventTracker_Ext) ProtoMessage() {}
 
 func (x *NativeResponse_EventTracker_Ext) ProtoReflect() protoreflect.Message {
-	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[125]
+	mi := &file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11975,7 +12087,7 @@ var File_com_iabtechlab_openrtb_v2_openrtb_proto protoreflect.FileDescriptor
 
 const file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDesc = "" +
 	"\n" +
-	"'com/iabtechlab/openrtb/v2/openrtb.proto\x12\x19com.iabtechlab.openrtb.v2\x1a\x1cgoogle/protobuf/struct.proto\"\xdd|\n" +
+	"'com/iabtechlab/openrtb/v2/openrtb.proto\x12\x19com.iabtechlab.openrtb.v2\x1a\x1cgoogle/protobuf/struct.proto\"\xe0~\n" +
 	"\n" +
 	"BidRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12;\n" +
@@ -12310,7 +12422,7 @@ const file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDesc = "" +
 	"\x03cat\x18\x03 \x03(\tR\x03cat\x12\x16\n" +
 	"\x06domain\x18\x04 \x01(\tR\x06domain\x12E\n" +
 	"\x03ext\x18c \x01(\v23.com.iabtechlab.openrtb.v2.BidRequest.Publisher.ExtR\x03ext\x1a\x10\n" +
-	"\x03Ext*\t\b\xf4\x03\x10\x80\x80\x80\x80\x02\x1a\x92\t\n" +
+	"\x03Ext*\t\b\xf4\x03\x10\x80\x80\x80\x80\x02\x1a\xd6\t\n" +
 	"\aContent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aepisode\x18\x02 \x01(\x05R\aepisode\x12\x14\n" +
@@ -12349,7 +12461,9 @@ const file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDesc = "" +
 	"embeddable\x12>\n" +
 	"\x04data\x18\x1c \x03(\v2*.com.iabtechlab.openrtb.v2.BidRequest.DataR\x04data\x12G\n" +
 	"\anetwork\x18\x1e \x01(\v2-.com.iabtechlab.openrtb.v2.BidRequest.NetworkR\anetwork\x12G\n" +
-	"\achannel\x18\x1f \x01(\v2-.com.iabtechlab.openrtb.v2.BidRequest.ChannelR\achannel\x12&\n" +
+	"\achannel\x18\x1f \x01(\v2-.com.iabtechlab.openrtb.v2.BidRequest.ChannelR\achannel\x12\x1a\n" +
+	"\brealtime\x18$ \x01(\x05R\brealtime\x12&\n" +
+	"\x0efirstbroadcast\x18% \x01(\x05R\x0efirstbroadcast\x12&\n" +
 	"\fvideoquality\x18\b \x01(\x05B\x02\x18\x01R\fvideoquality\x12C\n" +
 	"\x03ext\x18c \x01(\v21.com.iabtechlab.openrtb.v2.BidRequest.Content.ExtR\x03ext\x1a,\n" +
 	"\x03Ext\x12\x1a\n" +
@@ -12494,13 +12608,20 @@ const file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDesc = "" +
 	"\asegment\x18\x03 \x03(\v2-.com.iabtechlab.openrtb.v2.BidRequest.SegmentR\asegment\x12@\n" +
 	"\x03ext\x18c \x01(\v2..com.iabtechlab.openrtb.v2.BidRequest.Data.ExtR\x03ext\x1a$\n" +
 	"\x03Ext\x12\x12\n" +
-	"\x04cids\x18\x01 \x03(\tR\x04cids*\t\b\xf4\x03\x10\x80\x80\x80\x80\x02\x1a\x9a\x01\n" +
+	"\x04cids\x18\x01 \x03(\tR\x04cids*\t\b\xf4\x03\x10\x80\x80\x80\x80\x02\x1a\xd9\x02\n" +
 	"\aSegment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
 	"\x05value\x18\x03 \x01(\tR\x05value\x12C\n" +
-	"\x03ext\x18c \x01(\v21.com.iabtechlab.openrtb.v2.BidRequest.Segment.ExtR\x03ext\x1a\x10\n" +
-	"\x03Ext*\t\b\xf4\x03\x10\x80\x80\x80\x80\x02\x1a\xf8\x02\n" +
+	"\x03ext\x18c \x01(\v21.com.iabtechlab.openrtb.v2.BidRequest.Segment.ExtR\x03ext\x1a\xce\x01\n" +
+	"\x03Ext\x12D\n" +
+	"\x02aa\x18\x01 \x01(\v24.com.iabtechlab.openrtb.v2.BidRequest.Segment.Ext.AaR\x02aa\x1av\n" +
+	"\x02Aa\x12\x10\n" +
+	"\x03ver\x18\x01 \x01(\tR\x03ver\x12\x16\n" +
+	"\x06vector\x18\x02 \x01(\tR\x06vector\x12\x1c\n" +
+	"\tdimension\x18\x03 \x01(\x05R\tdimension\x12\x14\n" +
+	"\x05model\x18\x04 \x01(\tR\x05model\x12\x12\n" +
+	"\x04type\x18\x05 \x03(\x05R\x04type*\t\b\xf4\x03\x10\x80\x80\x80\x80\x02\x1a\xf8\x02\n" +
 	"\x04Regs\x12\x14\n" +
 	"\x05coppa\x18\x01 \x01(\bR\x05coppa\x12\x12\n" +
 	"\x04gdpr\x18\x04 \x01(\bR\x04gdpr\x12\x1d\n" +
@@ -12826,7 +12947,7 @@ func file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDescGZIP() []byte {
 }
 
 var file_com_iabtechlab_openrtb_v2_openrtb_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes = make([]protoimpl.MessageInfo, 126)
+var file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes = make([]protoimpl.MessageInfo, 127)
 var file_com_iabtechlab_openrtb_v2_openrtb_proto_goTypes = []any{
 	(BannerAdType)(0), // 0: com.iabtechlab.openrtb.v2.BannerAdType
 	(LayoutId)(0),     // 1: com.iabtechlab.openrtb.v2.LayoutId
@@ -12914,55 +13035,56 @@ var file_com_iabtechlab_openrtb_v2_openrtb_proto_goTypes = []any{
 	(*BidRequest_EID_UID_Ext)(nil),                                 // 83: com.iabtechlab.openrtb.v2.BidRequest.EID.UID.Ext
 	(*BidRequest_Data_Ext)(nil),                                    // 84: com.iabtechlab.openrtb.v2.BidRequest.Data.Ext
 	(*BidRequest_Segment_Ext)(nil),                                 // 85: com.iabtechlab.openrtb.v2.BidRequest.Segment.Ext
-	(*BidRequest_Regs_Ext)(nil),                                    // 86: com.iabtechlab.openrtb.v2.BidRequest.Regs.Ext
-	(*BidRequest_DurFloors_Ext)(nil),                               // 87: com.iabtechlab.openrtb.v2.BidRequest.DurFloors.Ext
-	(*BidResponse_Ext)(nil),                                        // 88: com.iabtechlab.openrtb.v2.BidResponse.Ext
-	(*BidResponse_SeatBid)(nil),                                    // 89: com.iabtechlab.openrtb.v2.BidResponse.SeatBid
-	(*BidResponse_Bid)(nil),                                        // 90: com.iabtechlab.openrtb.v2.BidResponse.Bid
-	(*BidResponse_DsaResponse)(nil),                                // 91: com.iabtechlab.openrtb.v2.BidResponse.DsaResponse
-	(*BidResponse_SKAdNetworkFidelity)(nil),                        // 92: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity
-	(*BidResponse_SKAdNetworkResponse)(nil),                        // 93: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse
-	(*BidResponse_SKOverlay)(nil),                                  // 94: com.iabtechlab.openrtb.v2.BidResponse.SKOverlay
-	(*BidResponse_SeatNonBid)(nil),                                 // 95: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid
-	(*BidResponse_NonBid)(nil),                                     // 96: com.iabtechlab.openrtb.v2.BidResponse.NonBid
-	(*BidResponse_InterestGroupAuctionIntent)(nil),                 // 97: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent
-	(*BidResponse_InterestGroupAuctionBuyer)(nil),                  // 98: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer
-	(*BidResponse_InterestGroupAuctionSeller)(nil),                 // 99: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionSeller
-	(*BidResponse_SeatBid_Ext)(nil),                                // 100: com.iabtechlab.openrtb.v2.BidResponse.SeatBid.Ext
-	(*BidResponse_Bid_Ext)(nil),                                    // 101: com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext
-	(*BidResponse_SKAdNetworkFidelity_Ext)(nil),                    // 102: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity.Ext
-	(*BidResponse_SKAdNetworkResponse_Ext)(nil),                    // 103: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.Ext
-	(*BidResponse_SKOverlay_Ext)(nil),                              // 104: com.iabtechlab.openrtb.v2.BidResponse.SKOverlay.Ext
-	(*BidResponse_SeatNonBid_Ext)(nil),                             // 105: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.Ext
-	(*BidResponse_NonBid_Ext)(nil),                                 // 106: com.iabtechlab.openrtb.v2.BidResponse.NonBid.Ext
-	nil,                                                            // 107: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.PsEntry
-	(*NativeRequest_Ext)(nil),                                      // 108: com.iabtechlab.openrtb.v2.NativeRequest.Ext
-	(*NativeRequest_Asset)(nil),                                    // 109: com.iabtechlab.openrtb.v2.NativeRequest.Asset
-	(*NativeRequest_Title)(nil),                                    // 110: com.iabtechlab.openrtb.v2.NativeRequest.Title
-	(*NativeRequest_Image)(nil),                                    // 111: com.iabtechlab.openrtb.v2.NativeRequest.Image
-	(*NativeRequest_Data)(nil),                                     // 112: com.iabtechlab.openrtb.v2.NativeRequest.Data
-	(*NativeRequest_EventTrackers)(nil),                            // 113: com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers
-	(*NativeRequest_Asset_Ext)(nil),                                // 114: com.iabtechlab.openrtb.v2.NativeRequest.Asset.Ext
-	(*NativeRequest_Title_Ext)(nil),                                // 115: com.iabtechlab.openrtb.v2.NativeRequest.Title.Ext
-	(*NativeRequest_Image_Ext)(nil),                                // 116: com.iabtechlab.openrtb.v2.NativeRequest.Image.Ext
-	(*NativeRequest_Data_Ext)(nil),                                 // 117: com.iabtechlab.openrtb.v2.NativeRequest.Data.Ext
-	(*NativeRequest_EventTrackers_Ext)(nil),                        // 118: com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers.Ext
-	(*NativeResponse_Ext)(nil),                                     // 119: com.iabtechlab.openrtb.v2.NativeResponse.Ext
-	(*NativeResponse_Link)(nil),                                    // 120: com.iabtechlab.openrtb.v2.NativeResponse.Link
-	(*NativeResponse_Asset)(nil),                                   // 121: com.iabtechlab.openrtb.v2.NativeResponse.Asset
-	(*NativeResponse_Title)(nil),                                   // 122: com.iabtechlab.openrtb.v2.NativeResponse.Title
-	(*NativeResponse_Image)(nil),                                   // 123: com.iabtechlab.openrtb.v2.NativeResponse.Image
-	(*NativeResponse_Data)(nil),                                    // 124: com.iabtechlab.openrtb.v2.NativeResponse.Data
-	(*NativeResponse_Video)(nil),                                   // 125: com.iabtechlab.openrtb.v2.NativeResponse.Video
-	(*NativeResponse_EventTracker)(nil),                            // 126: com.iabtechlab.openrtb.v2.NativeResponse.EventTracker
-	(*NativeResponse_Link_Ext)(nil),                                // 127: com.iabtechlab.openrtb.v2.NativeResponse.Link.Ext
-	(*NativeResponse_Asset_Ext)(nil),                               // 128: com.iabtechlab.openrtb.v2.NativeResponse.Asset.Ext
-	(*NativeResponse_Title_Ext)(nil),                               // 129: com.iabtechlab.openrtb.v2.NativeResponse.Title.Ext
-	(*NativeResponse_Image_Ext)(nil),                               // 130: com.iabtechlab.openrtb.v2.NativeResponse.Image.Ext
-	(*NativeResponse_Data_Ext)(nil),                                // 131: com.iabtechlab.openrtb.v2.NativeResponse.Data.Ext
-	(*NativeResponse_Video_Ext)(nil),                               // 132: com.iabtechlab.openrtb.v2.NativeResponse.Video.Ext
-	(*NativeResponse_EventTracker_Ext)(nil),                        // 133: com.iabtechlab.openrtb.v2.NativeResponse.EventTracker.Ext
-	(*structpb.Value)(nil),                                         // 134: google.protobuf.Value
+	(*BidRequest_Segment_Ext_Aa)(nil),                              // 86: com.iabtechlab.openrtb.v2.BidRequest.Segment.Ext.Aa
+	(*BidRequest_Regs_Ext)(nil),                                    // 87: com.iabtechlab.openrtb.v2.BidRequest.Regs.Ext
+	(*BidRequest_DurFloors_Ext)(nil),                               // 88: com.iabtechlab.openrtb.v2.BidRequest.DurFloors.Ext
+	(*BidResponse_Ext)(nil),                                        // 89: com.iabtechlab.openrtb.v2.BidResponse.Ext
+	(*BidResponse_SeatBid)(nil),                                    // 90: com.iabtechlab.openrtb.v2.BidResponse.SeatBid
+	(*BidResponse_Bid)(nil),                                        // 91: com.iabtechlab.openrtb.v2.BidResponse.Bid
+	(*BidResponse_DsaResponse)(nil),                                // 92: com.iabtechlab.openrtb.v2.BidResponse.DsaResponse
+	(*BidResponse_SKAdNetworkFidelity)(nil),                        // 93: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity
+	(*BidResponse_SKAdNetworkResponse)(nil),                        // 94: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse
+	(*BidResponse_SKOverlay)(nil),                                  // 95: com.iabtechlab.openrtb.v2.BidResponse.SKOverlay
+	(*BidResponse_SeatNonBid)(nil),                                 // 96: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid
+	(*BidResponse_NonBid)(nil),                                     // 97: com.iabtechlab.openrtb.v2.BidResponse.NonBid
+	(*BidResponse_InterestGroupAuctionIntent)(nil),                 // 98: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent
+	(*BidResponse_InterestGroupAuctionBuyer)(nil),                  // 99: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer
+	(*BidResponse_InterestGroupAuctionSeller)(nil),                 // 100: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionSeller
+	(*BidResponse_SeatBid_Ext)(nil),                                // 101: com.iabtechlab.openrtb.v2.BidResponse.SeatBid.Ext
+	(*BidResponse_Bid_Ext)(nil),                                    // 102: com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext
+	(*BidResponse_SKAdNetworkFidelity_Ext)(nil),                    // 103: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity.Ext
+	(*BidResponse_SKAdNetworkResponse_Ext)(nil),                    // 104: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.Ext
+	(*BidResponse_SKOverlay_Ext)(nil),                              // 105: com.iabtechlab.openrtb.v2.BidResponse.SKOverlay.Ext
+	(*BidResponse_SeatNonBid_Ext)(nil),                             // 106: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.Ext
+	(*BidResponse_NonBid_Ext)(nil),                                 // 107: com.iabtechlab.openrtb.v2.BidResponse.NonBid.Ext
+	nil,                                                            // 108: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.PsEntry
+	(*NativeRequest_Ext)(nil),                                      // 109: com.iabtechlab.openrtb.v2.NativeRequest.Ext
+	(*NativeRequest_Asset)(nil),                                    // 110: com.iabtechlab.openrtb.v2.NativeRequest.Asset
+	(*NativeRequest_Title)(nil),                                    // 111: com.iabtechlab.openrtb.v2.NativeRequest.Title
+	(*NativeRequest_Image)(nil),                                    // 112: com.iabtechlab.openrtb.v2.NativeRequest.Image
+	(*NativeRequest_Data)(nil),                                     // 113: com.iabtechlab.openrtb.v2.NativeRequest.Data
+	(*NativeRequest_EventTrackers)(nil),                            // 114: com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers
+	(*NativeRequest_Asset_Ext)(nil),                                // 115: com.iabtechlab.openrtb.v2.NativeRequest.Asset.Ext
+	(*NativeRequest_Title_Ext)(nil),                                // 116: com.iabtechlab.openrtb.v2.NativeRequest.Title.Ext
+	(*NativeRequest_Image_Ext)(nil),                                // 117: com.iabtechlab.openrtb.v2.NativeRequest.Image.Ext
+	(*NativeRequest_Data_Ext)(nil),                                 // 118: com.iabtechlab.openrtb.v2.NativeRequest.Data.Ext
+	(*NativeRequest_EventTrackers_Ext)(nil),                        // 119: com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers.Ext
+	(*NativeResponse_Ext)(nil),                                     // 120: com.iabtechlab.openrtb.v2.NativeResponse.Ext
+	(*NativeResponse_Link)(nil),                                    // 121: com.iabtechlab.openrtb.v2.NativeResponse.Link
+	(*NativeResponse_Asset)(nil),                                   // 122: com.iabtechlab.openrtb.v2.NativeResponse.Asset
+	(*NativeResponse_Title)(nil),                                   // 123: com.iabtechlab.openrtb.v2.NativeResponse.Title
+	(*NativeResponse_Image)(nil),                                   // 124: com.iabtechlab.openrtb.v2.NativeResponse.Image
+	(*NativeResponse_Data)(nil),                                    // 125: com.iabtechlab.openrtb.v2.NativeResponse.Data
+	(*NativeResponse_Video)(nil),                                   // 126: com.iabtechlab.openrtb.v2.NativeResponse.Video
+	(*NativeResponse_EventTracker)(nil),                            // 127: com.iabtechlab.openrtb.v2.NativeResponse.EventTracker
+	(*NativeResponse_Link_Ext)(nil),                                // 128: com.iabtechlab.openrtb.v2.NativeResponse.Link.Ext
+	(*NativeResponse_Asset_Ext)(nil),                               // 129: com.iabtechlab.openrtb.v2.NativeResponse.Asset.Ext
+	(*NativeResponse_Title_Ext)(nil),                               // 130: com.iabtechlab.openrtb.v2.NativeResponse.Title.Ext
+	(*NativeResponse_Image_Ext)(nil),                               // 131: com.iabtechlab.openrtb.v2.NativeResponse.Image.Ext
+	(*NativeResponse_Data_Ext)(nil),                                // 132: com.iabtechlab.openrtb.v2.NativeResponse.Data.Ext
+	(*NativeResponse_Video_Ext)(nil),                               // 133: com.iabtechlab.openrtb.v2.NativeResponse.Video.Ext
+	(*NativeResponse_EventTracker_Ext)(nil),                        // 134: com.iabtechlab.openrtb.v2.NativeResponse.EventTracker.Ext
+	(*structpb.Value)(nil),                                         // 135: google.protobuf.Value
 }
 var file_com_iabtechlab_openrtb_v2_openrtb_proto_depIdxs = []int32{
 	17,  // 0: com.iabtechlab.openrtb.v2.BidRequest.imp:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Imp
@@ -12974,15 +13096,15 @@ var file_com_iabtechlab_openrtb_v2_openrtb_proto_depIdxs = []int32{
 	14,  // 6: com.iabtechlab.openrtb.v2.BidRequest.source:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Source
 	48,  // 7: com.iabtechlab.openrtb.v2.BidRequest.regs:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Regs
 	13,  // 8: com.iabtechlab.openrtb.v2.BidRequest.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Ext
-	89,  // 9: com.iabtechlab.openrtb.v2.BidResponse.seatbid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatBid
-	88,  // 10: com.iabtechlab.openrtb.v2.BidResponse.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.Ext
-	109, // 11: com.iabtechlab.openrtb.v2.NativeRequest.assets:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Asset
-	113, // 12: com.iabtechlab.openrtb.v2.NativeRequest.eventtrackers:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers
-	108, // 13: com.iabtechlab.openrtb.v2.NativeRequest.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Ext
-	121, // 14: com.iabtechlab.openrtb.v2.NativeResponse.assets:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Asset
-	120, // 15: com.iabtechlab.openrtb.v2.NativeResponse.link:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Link
-	126, // 16: com.iabtechlab.openrtb.v2.NativeResponse.eventtrackers:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.EventTracker
-	119, // 17: com.iabtechlab.openrtb.v2.NativeResponse.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Ext
+	90,  // 9: com.iabtechlab.openrtb.v2.BidResponse.seatbid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatBid
+	89,  // 10: com.iabtechlab.openrtb.v2.BidResponse.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.Ext
+	110, // 11: com.iabtechlab.openrtb.v2.NativeRequest.assets:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Asset
+	114, // 12: com.iabtechlab.openrtb.v2.NativeRequest.eventtrackers:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers
+	109, // 13: com.iabtechlab.openrtb.v2.NativeRequest.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Ext
+	122, // 14: com.iabtechlab.openrtb.v2.NativeResponse.assets:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Asset
+	121, // 15: com.iabtechlab.openrtb.v2.NativeResponse.link:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Link
+	127, // 16: com.iabtechlab.openrtb.v2.NativeResponse.eventtrackers:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.EventTracker
+	120, // 17: com.iabtechlab.openrtb.v2.NativeResponse.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Ext
 	15,  // 18: com.iabtechlab.openrtb.v2.BidRequest.Source.schain:type_name -> com.iabtechlab.openrtb.v2.BidRequest.SupplyChain
 	51,  // 19: com.iabtechlab.openrtb.v2.BidRequest.Source.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Source.Ext
 	16,  // 20: com.iabtechlab.openrtb.v2.BidRequest.SupplyChain.nodes:type_name -> com.iabtechlab.openrtb.v2.BidRequest.SupplyChainNode
@@ -13055,63 +13177,64 @@ var file_com_iabtechlab_openrtb_v2_openrtb_proto_depIdxs = []int32{
 	47,  // 87: com.iabtechlab.openrtb.v2.BidRequest.Data.segment:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Segment
 	84,  // 88: com.iabtechlab.openrtb.v2.BidRequest.Data.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Data.Ext
 	85,  // 89: com.iabtechlab.openrtb.v2.BidRequest.Segment.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Segment.Ext
-	86,  // 90: com.iabtechlab.openrtb.v2.BidRequest.Regs.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Regs.Ext
+	87,  // 90: com.iabtechlab.openrtb.v2.BidRequest.Regs.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Regs.Ext
 	10,  // 91: com.iabtechlab.openrtb.v2.BidRequest.DsaRequest.transparency:type_name -> com.iabtechlab.openrtb.v2.Transparency
-	87,  // 92: com.iabtechlab.openrtb.v2.BidRequest.DurFloors.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.DurFloors.Ext
+	88,  // 92: com.iabtechlab.openrtb.v2.BidRequest.DurFloors.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.DurFloors.Ext
 	15,  // 93: com.iabtechlab.openrtb.v2.BidRequest.Source.Ext.schain:type_name -> com.iabtechlab.openrtb.v2.BidRequest.SupplyChain
 	30,  // 94: com.iabtechlab.openrtb.v2.BidRequest.Imp.Ext.skadn:type_name -> com.iabtechlab.openrtb.v2.BidRequest.SKAdNetworkRequest
 	31,  // 95: com.iabtechlab.openrtb.v2.BidRequest.Imp.Ext.igs:type_name -> com.iabtechlab.openrtb.v2.BidRequest.InterestGroupAuctionSupport
 	45,  // 96: com.iabtechlab.openrtb.v2.BidRequest.User.Ext.eids:type_name -> com.iabtechlab.openrtb.v2.BidRequest.EID
 	83,  // 97: com.iabtechlab.openrtb.v2.BidRequest.EID.UID.ext:type_name -> com.iabtechlab.openrtb.v2.BidRequest.EID.UID.Ext
-	49,  // 98: com.iabtechlab.openrtb.v2.BidRequest.Regs.Ext.dsa:type_name -> com.iabtechlab.openrtb.v2.BidRequest.DsaRequest
-	95,  // 99: com.iabtechlab.openrtb.v2.BidResponse.Ext.seatnonbid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid
-	97,  // 100: com.iabtechlab.openrtb.v2.BidResponse.Ext.igi:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent
-	90,  // 101: com.iabtechlab.openrtb.v2.BidResponse.SeatBid.bid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.Bid
-	100, // 102: com.iabtechlab.openrtb.v2.BidResponse.SeatBid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatBid.Ext
-	12,  // 103: com.iabtechlab.openrtb.v2.BidResponse.Bid.adm_native:type_name -> com.iabtechlab.openrtb.v2.NativeResponse
-	101, // 104: com.iabtechlab.openrtb.v2.BidResponse.Bid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext
-	10,  // 105: com.iabtechlab.openrtb.v2.BidResponse.DsaResponse.transparency:type_name -> com.iabtechlab.openrtb.v2.Transparency
-	102, // 106: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity.Ext
-	92,  // 107: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.fidelities:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity
-	94,  // 108: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.skoverlay:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKOverlay
-	103, // 109: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.Ext
-	104, // 110: com.iabtechlab.openrtb.v2.BidResponse.SKOverlay.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKOverlay.Ext
-	96,  // 111: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.nonbid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.NonBid
-	105, // 112: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.Ext
-	106, // 113: com.iabtechlab.openrtb.v2.BidResponse.NonBid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.NonBid.Ext
-	98,  // 114: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent.igb:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer
-	99,  // 115: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent.igs:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionSeller
-	134, // 116: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.pbs:type_name -> google.protobuf.Value
-	107, // 117: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.ps:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.PsEntry
-	134, // 118: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionSeller.config:type_name -> google.protobuf.Value
-	93,  // 119: com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext.skadn:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse
-	91,  // 120: com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext.dsa:type_name -> com.iabtechlab.openrtb.v2.BidResponse.DsaResponse
-	110, // 121: com.iabtechlab.openrtb.v2.NativeRequest.Asset.title:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Title
-	111, // 122: com.iabtechlab.openrtb.v2.NativeRequest.Asset.img:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Image
-	21,  // 123: com.iabtechlab.openrtb.v2.NativeRequest.Asset.video:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Video
-	112, // 124: com.iabtechlab.openrtb.v2.NativeRequest.Asset.data:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Data
-	114, // 125: com.iabtechlab.openrtb.v2.NativeRequest.Asset.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Asset.Ext
-	115, // 126: com.iabtechlab.openrtb.v2.NativeRequest.Title.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Title.Ext
-	116, // 127: com.iabtechlab.openrtb.v2.NativeRequest.Image.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Image.Ext
-	117, // 128: com.iabtechlab.openrtb.v2.NativeRequest.Data.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Data.Ext
-	118, // 129: com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers.Ext
-	127, // 130: com.iabtechlab.openrtb.v2.NativeResponse.Link.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Link.Ext
-	122, // 131: com.iabtechlab.openrtb.v2.NativeResponse.Asset.title:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Title
-	123, // 132: com.iabtechlab.openrtb.v2.NativeResponse.Asset.img:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Image
-	125, // 133: com.iabtechlab.openrtb.v2.NativeResponse.Asset.video:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Video
-	124, // 134: com.iabtechlab.openrtb.v2.NativeResponse.Asset.data:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Data
-	120, // 135: com.iabtechlab.openrtb.v2.NativeResponse.Asset.link:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Link
-	128, // 136: com.iabtechlab.openrtb.v2.NativeResponse.Asset.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Asset.Ext
-	129, // 137: com.iabtechlab.openrtb.v2.NativeResponse.Title.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Title.Ext
-	130, // 138: com.iabtechlab.openrtb.v2.NativeResponse.Image.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Image.Ext
-	131, // 139: com.iabtechlab.openrtb.v2.NativeResponse.Data.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Data.Ext
-	132, // 140: com.iabtechlab.openrtb.v2.NativeResponse.Video.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Video.Ext
-	133, // 141: com.iabtechlab.openrtb.v2.NativeResponse.EventTracker.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.EventTracker.Ext
-	142, // [142:142] is the sub-list for method output_type
-	142, // [142:142] is the sub-list for method input_type
-	142, // [142:142] is the sub-list for extension type_name
-	142, // [142:142] is the sub-list for extension extendee
-	0,   // [0:142] is the sub-list for field type_name
+	86,  // 98: com.iabtechlab.openrtb.v2.BidRequest.Segment.Ext.aa:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Segment.Ext.Aa
+	49,  // 99: com.iabtechlab.openrtb.v2.BidRequest.Regs.Ext.dsa:type_name -> com.iabtechlab.openrtb.v2.BidRequest.DsaRequest
+	96,  // 100: com.iabtechlab.openrtb.v2.BidResponse.Ext.seatnonbid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid
+	98,  // 101: com.iabtechlab.openrtb.v2.BidResponse.Ext.igi:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent
+	91,  // 102: com.iabtechlab.openrtb.v2.BidResponse.SeatBid.bid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.Bid
+	101, // 103: com.iabtechlab.openrtb.v2.BidResponse.SeatBid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatBid.Ext
+	12,  // 104: com.iabtechlab.openrtb.v2.BidResponse.Bid.adm_native:type_name -> com.iabtechlab.openrtb.v2.NativeResponse
+	102, // 105: com.iabtechlab.openrtb.v2.BidResponse.Bid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext
+	10,  // 106: com.iabtechlab.openrtb.v2.BidResponse.DsaResponse.transparency:type_name -> com.iabtechlab.openrtb.v2.Transparency
+	103, // 107: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity.Ext
+	93,  // 108: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.fidelities:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkFidelity
+	95,  // 109: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.skoverlay:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKOverlay
+	104, // 110: com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse.Ext
+	105, // 111: com.iabtechlab.openrtb.v2.BidResponse.SKOverlay.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKOverlay.Ext
+	97,  // 112: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.nonbid:type_name -> com.iabtechlab.openrtb.v2.BidResponse.NonBid
+	106, // 113: com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SeatNonBid.Ext
+	107, // 114: com.iabtechlab.openrtb.v2.BidResponse.NonBid.ext:type_name -> com.iabtechlab.openrtb.v2.BidResponse.NonBid.Ext
+	99,  // 115: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent.igb:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer
+	100, // 116: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionIntent.igs:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionSeller
+	135, // 117: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.pbs:type_name -> google.protobuf.Value
+	108, // 118: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.ps:type_name -> com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionBuyer.PsEntry
+	135, // 119: com.iabtechlab.openrtb.v2.BidResponse.InterestGroupAuctionSeller.config:type_name -> google.protobuf.Value
+	94,  // 120: com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext.skadn:type_name -> com.iabtechlab.openrtb.v2.BidResponse.SKAdNetworkResponse
+	92,  // 121: com.iabtechlab.openrtb.v2.BidResponse.Bid.Ext.dsa:type_name -> com.iabtechlab.openrtb.v2.BidResponse.DsaResponse
+	111, // 122: com.iabtechlab.openrtb.v2.NativeRequest.Asset.title:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Title
+	112, // 123: com.iabtechlab.openrtb.v2.NativeRequest.Asset.img:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Image
+	21,  // 124: com.iabtechlab.openrtb.v2.NativeRequest.Asset.video:type_name -> com.iabtechlab.openrtb.v2.BidRequest.Video
+	113, // 125: com.iabtechlab.openrtb.v2.NativeRequest.Asset.data:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Data
+	115, // 126: com.iabtechlab.openrtb.v2.NativeRequest.Asset.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Asset.Ext
+	116, // 127: com.iabtechlab.openrtb.v2.NativeRequest.Title.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Title.Ext
+	117, // 128: com.iabtechlab.openrtb.v2.NativeRequest.Image.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Image.Ext
+	118, // 129: com.iabtechlab.openrtb.v2.NativeRequest.Data.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.Data.Ext
+	119, // 130: com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers.ext:type_name -> com.iabtechlab.openrtb.v2.NativeRequest.EventTrackers.Ext
+	128, // 131: com.iabtechlab.openrtb.v2.NativeResponse.Link.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Link.Ext
+	123, // 132: com.iabtechlab.openrtb.v2.NativeResponse.Asset.title:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Title
+	124, // 133: com.iabtechlab.openrtb.v2.NativeResponse.Asset.img:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Image
+	126, // 134: com.iabtechlab.openrtb.v2.NativeResponse.Asset.video:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Video
+	125, // 135: com.iabtechlab.openrtb.v2.NativeResponse.Asset.data:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Data
+	121, // 136: com.iabtechlab.openrtb.v2.NativeResponse.Asset.link:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Link
+	129, // 137: com.iabtechlab.openrtb.v2.NativeResponse.Asset.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Asset.Ext
+	130, // 138: com.iabtechlab.openrtb.v2.NativeResponse.Title.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Title.Ext
+	131, // 139: com.iabtechlab.openrtb.v2.NativeResponse.Image.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Image.Ext
+	132, // 140: com.iabtechlab.openrtb.v2.NativeResponse.Data.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Data.Ext
+	133, // 141: com.iabtechlab.openrtb.v2.NativeResponse.Video.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.Video.Ext
+	134, // 142: com.iabtechlab.openrtb.v2.NativeResponse.EventTracker.ext:type_name -> com.iabtechlab.openrtb.v2.NativeResponse.EventTracker.Ext
+	143, // [143:143] is the sub-list for method output_type
+	143, // [143:143] is the sub-list for method input_type
+	143, // [143:143] is the sub-list for extension type_name
+	143, // [143:143] is the sub-list for extension extendee
+	0,   // [0:143] is the sub-list for field type_name
 }
 
 func init() { file_com_iabtechlab_openrtb_v2_openrtb_proto_init() }
@@ -13128,17 +13251,17 @@ func file_com_iabtechlab_openrtb_v2_openrtb_proto_init() {
 		(*BidRequest_Native_Request)(nil),
 		(*BidRequest_Native_RequestNative)(nil),
 	}
-	file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[82].OneofWrappers = []any{
+	file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[83].OneofWrappers = []any{
 		(*BidResponse_Bid_Adm)(nil),
 		(*BidResponse_Bid_AdmNative)(nil),
 	}
-	file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[101].OneofWrappers = []any{
+	file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[102].OneofWrappers = []any{
 		(*NativeRequest_Asset_Title)(nil),
 		(*NativeRequest_Asset_Img)(nil),
 		(*NativeRequest_Asset_Video)(nil),
 		(*NativeRequest_Asset_Data)(nil),
 	}
-	file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[113].OneofWrappers = []any{
+	file_com_iabtechlab_openrtb_v2_openrtb_proto_msgTypes[114].OneofWrappers = []any{
 		(*NativeResponse_Asset_Title)(nil),
 		(*NativeResponse_Asset_Img)(nil),
 		(*NativeResponse_Asset_Video)(nil),
@@ -13150,7 +13273,7 @@ func file_com_iabtechlab_openrtb_v2_openrtb_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDesc), len(file_com_iabtechlab_openrtb_v2_openrtb_proto_rawDesc)),
 			NumEnums:      8,
-			NumMessages:   126,
+			NumMessages:   127,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
