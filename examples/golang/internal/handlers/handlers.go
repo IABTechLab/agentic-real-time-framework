@@ -23,8 +23,8 @@ import (
 	"log"
 	"time"
 
-	pb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/artf"
-	openrtb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/openrtb"
+	pb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/artf"
+	openrtb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/openrtb"
 )
 
 // MutationHandlers contains all registered mutation handlers

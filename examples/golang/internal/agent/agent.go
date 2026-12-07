@@ -23,8 +23,8 @@ import (
 	"log"
 	"time"
 
+	pb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/artf"
 	"github.com/iabtechlab/agentic-rtb-framework/examples/golang/internal/handlers"
-	pb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/artf"
 	"google.golang.org/grpc"
 )
 

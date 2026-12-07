@@ -7,7 +7,7 @@
 package artf
 
 import (
-	openrtb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/openrtb"
+	openrtb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/openrtb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"

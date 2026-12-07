@@ -28,10 +28,10 @@ import (
 	"net/http"
 	"time"
 
+	pb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/artf"
+	openrtb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/openrtb"
 	"github.com/iabtechlab/agentic-rtb-framework/examples/golang/internal/agent"
 	"github.com/iabtechlab/agentic-rtb-framework/examples/golang/internal/federation"
-	pb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/artf"
-	openrtb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/openrtb"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -68,10 +68,10 @@ func NewAgent(grpcAgent *agent.ARTFAgent, addr string, port int) *Agent {
 	)
 
 	a := &Agent{
-		mcpServer:  mcpServer,
-		grpcAgent:  grpcAgent,
-		addr:       addr,
-		port:       port,
+		mcpServer: mcpServer,
+		grpcAgent: grpcAgent,
+		addr:      addr,
+		port:      port,
 	}
 
 	// Register the extend_rtb tool

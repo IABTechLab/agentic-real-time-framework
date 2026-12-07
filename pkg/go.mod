@@ -1,4 +1,4 @@
-module github.com/iabtechlab/agentic-rtb-framework/pkg
+module github.com/IABTechLab/agentic-real-time-framework/pkg
 
 go 1.23.0
 
