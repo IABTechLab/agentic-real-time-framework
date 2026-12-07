@@ -27,7 +27,7 @@ import (
 	"sync"
 	"time"
 
-	pb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/artf"
+	pb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/artf"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/insecure"

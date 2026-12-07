@@ -33,7 +33,7 @@ The Agentic RTB Framework defines a standard for implementing agent services tha
 │   ├── docker-compose.yml              # Local development setup
 │   ├── federation.example.yaml         # Example federation config
 │   └── Makefile                        # Service build and run tasks
-├── examples/golang/pkg/
+├── pkg/
 │   ├── go.mod                          # Shared protobuf module
 │   └── pb/                             # Generated protobuf code
 ├── proto/                              # Protobuf definitions
@@ -91,8 +91,13 @@ service RTBExtensionPoint {
 ## Development Commands
 
 ```bash
-# Generate protobuf files from the shared schema
+# Regenerate pkg/ from proto/ with the pinned toolchain (Docker), then
+# confirm there is no drift; commit pkg/ with any proto change
 make generate
+make check-generated
+
+# Build, vet and test pkg/ and examples/golang
+make go-check
 
 # Build the agent service
 make -C examples/golang build

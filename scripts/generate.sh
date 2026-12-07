@@ -11,8 +11,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 PROTO_DIR="$PROJECT_ROOT/proto"
-GO_OPENRTB_MODULE="github.com/iabtechlab/agentic-rtb-framework/pkg/pb/openrtb"
-GO_ARTF_MODULE="github.com/iabtechlab/agentic-rtb-framework/pkg/pb/artf"
+GO_MODULE="github.com/IABTechLab/agentic-real-time-framework/pkg"
+GO_OPENRTB_MODULE="$GO_MODULE/pb/openrtb"
+GO_ARTF_MODULE="$GO_MODULE/pb/artf"
 SUPPORTED_LANGS=(go rust cpp java)
 PROTO_FILES=()
 while IFS= read -r proto_file; do
@@ -118,11 +119,11 @@ generate_language() {
   if [ "$lang" = "go" ]; then
    require_tool protoc-gen-go "Go"
    require_tool protoc-gen-go-grpc "Go"
-   args+=(--go_out="$out_dir" --go_opt=module="github.com/iabtechlab/agentic-rtb-framework/pkg")
+   args+=(--go_out="$out_dir" --go_opt=module="$GO_MODULE")
    args+=(--go_opt="Magenticrtbframework.proto=$GO_ARTF_MODULE")
    args+=(--go_opt="Magenticrtbframeworkservices.proto=$GO_ARTF_MODULE")
    args+=(--go_opt="Mcom/iabtechlab/openrtb/v2/openrtb.proto=$GO_OPENRTB_MODULE")
-   args+=(--go-grpc_out="$out_dir" --go-grpc_opt=module="github.com/iabtechlab/agentic-rtb-framework/pkg")
+   args+=(--go-grpc_out="$out_dir" --go-grpc_opt=module="$GO_MODULE")
    args+=(--go-grpc_opt="Magenticrtbframework.proto=$GO_ARTF_MODULE")
    args+=(--go-grpc_opt="Magenticrtbframeworkservices.proto=$GO_ARTF_MODULE")
    args+=(--go-grpc_opt="Mcom/iabtechlab/openrtb/v2/openrtb.proto=$GO_OPENRTB_MODULE")

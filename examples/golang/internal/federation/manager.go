@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	pb "github.com/iabtechlab/agentic-rtb-framework/pkg/pb/artf"
+	pb "github.com/IABTechLab/agentic-real-time-framework/pkg/pb/artf"
 )
 
 // Manager coordinates federated GRPC calls across multiple endpoints
