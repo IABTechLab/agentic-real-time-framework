@@ -4,8 +4,12 @@
 .PHONY: help generate generate-local check-generated protoc-image \
 	fetch-openrtb verify-openrtb go-check go-check-docker
 
-LANG ?= go
-LANGS ?= $(LANG)
+# LANG is also the shell's locale (for example en_US.UTF-8), so only honor
+# it when it was given on the make command line.
+LANGS ?= go
+ifeq ($(origin LANG),command line)
+LANGS := $(LANG)
+endif
 
 DOCKER ?= docker
 UID_GID := $(shell id -u):$(shell id -g)
@@ -24,6 +28,8 @@ GO_MODULES := pkg examples/golang
 # OPENRTB_SHA256 and run `make generate`.
 OPENRTB_TAG    := 2.6-202611
 OPENRTB_COMMIT := dbfe66cfcaeeb3867b983cbba4def138b5c38622
+# The tag resolves to this commit, and OPENRTB_SHA256 is the checksum of the
+# proto file at it (check with `gh api repos/InteractiveAdvertisingBureau/openrtb2.x/commits/$(OPENRTB_TAG) -q .sha`).
 OPENRTB_SHA256 := 82975638007fae70a6e4ee8ac778619b43e88ea75444bce6f2fe53cbcf7c8a84
 OPENRTB_PROTO  := proto/com/iabtechlab/openrtb/v2/openrtb.proto
 OPENRTB_URL    := https://raw.githubusercontent.com/InteractiveAdvertisingBureau/openrtb2.x/$(OPENRTB_COMMIT)/proto/src/main/com/iabtechlab/openrtb/v2/openrtb.proto

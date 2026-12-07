@@ -49,7 +49,7 @@ make generate-local LANGS=java
 make generate-local LANGS=go,cpp,java
 ```
 
-`LANG` and `LANGS` are both accepted; if neither is set, Go is generated. Output goes to `pkg/`.
+`LANGS` selects the languages; if it is not set, Go is generated. `LANG=java` on the make command line also works, but the shell's own `LANG` locale is ignored. Output goes to `pkg/`.
 
 #### Package names in generated code
 
