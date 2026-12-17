@@ -287,34 +287,10 @@ For the purpose of the comment period, there is an initial protobuf definition. 
 
 ### Example Extension Point
 
-```protobuf
-syntax = "proto2";
+The current `RTBExtensionPoint` service and `RTBRequest` message are defined in the ARTF SDK:
 
-package com.iabtechlab.bidstream.mutation.v1;
-
-import "com/iabtechlab/openrtb/v2.6/openrtb.proto";
-
-// service definition
-service RTBExtensionPoint {
-  // GetMutations returns RTBResponse containing mutations to be
-  // applied at the predetermined auction lifecycle event
-  rpc GetMutations (RTBRequest) returns (RTBResponse);
-}
-
-message RTBRequest {
-  // ENUM as per Programmatic Auction Definition IAB TL doc/spec
-  required Lifecycle lifecycle = 1;
-
-  required string id = 2;
-  optional Extensions ext = 3;
-
-  required com.iabtechlab.openrtb.v2.BidRequest bid_request = 4;
-
-  optional com.iabtechlab.openrtb.v2.BidResponse bid_response = 5;
-
-  required int32 tmax = 6;
-}
-```
+- Service: [agenticrtbframeworkservices.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/agenticrtbframeworkservices.proto)
+- Request message (`RTBRequest`): [agenticrtbframework.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/agenticrtbframework.proto)
 
 This forms the backbone of the extension system. Each individual request exposes a single rpc and a single stream mechanism for a given extension point. Right now the spec does anticipate the need to support multiple called endpoints so that the same container could support multiple different service requests.
 
@@ -334,200 +310,33 @@ This forms the backbone of the extension system. Each individual request exposes
 
 #### Extension Response
 
-A mutation represents a change to an existing request — it modifies the system's state by adding, removing, or updating records. Extension Provider responses take the form of these mutations, proposing adjustments to bid requests or responses. An example Extension Response gRPC is below.
+A mutation represents a change to an existing request — it modifies the system's state by adding, removing, or updating records. Extension Provider responses take the form of these mutations, proposing adjustments to bid requests or responses. The Extension Response messages are described below.
 
-```protobuf
-message RTBResponse { // Or RequestPatch
-  string id = 1;
-  repeated mutation mutations = 2;
-  MetaData metadata = 3;
-}
-
-message Mutation {
-  string intent = 1;
-  string op = 2;
-  string path = 3;
-
-  // The structure of value depends on the specified intent.
-  // Reserve 100+ for intent-specific payloads
-  oneof value {
-    // List of string Identifiers
-    IDsPayload ids = 100;
-
-    // Adjust properties of a specific deal
-    AdjustDealPayload adjust_deal = 101;
-
-    // Adjust the bid price
-    AdjustBidPayload adjust_bid = 102;
-
-    // Metrics or telemetry data
-    AddMetricsPayload add_metrics = 103;
-  }
-}
-
-message MetaData {
-  string api_version = 1;
-  string model_version = 2;
-}
-```
+The `RTBResponse`, `Mutation` and `Metadata` messages, including the payload types for each intent, are defined in [agenticrtbframework.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/agenticrtbframework.proto) in the ARTF SDK.
 
 ### Example - Audience Segments - Activating Cohorts
 
-Below is an example of a response return. Since gRPC is a binary protocol, JSON format is used to express concepts rather than serialization formats.
+Since gRPC is a binary protocol, JSON format is used to express concepts rather than serialization formats.
 
-```json
-{
-  "intent": "activateSegments",
-  "op": "add",
-  "path": "/user/data/segment",
-  "value": {
-    "IDsPayload": ["18-35-age-segment", "soccer-watchers"]
-  }
-}
-```
+See [Example Mutation Response](https://github.com/IABTechLab/ARTF-SDK/blob/dev/getting-started/README.md#example-mutation-response) in the ARTF SDK getting-started guide for an `ACTIVATE_SEGMENTS` mutation that adds the segments `18-35-age-segment` and `soccer-watchers` at `/user/data/segment`.
 
 ### Example - Complex Orchestration
 
 Endpoints may return multiple mutations. If so, each mutation is evaluated separately. Note that there is no support for transactions across multiple mutations. Any mutation here may be accepted or rejected independently of other mutations.
 
-```json
-[
-  {
-    "intent": "expireDeals",
-    "op": "remove",
-    "path": "/imp/1",
-    "value": {
-      "IDsPayload": ["deal100", "deal200"]
-    }
-  },
-  {
-    "intent": "activateDeals",
-    "op": "add",
-    "path": "/imp/1",
-    "value": {
-      "IDsPayload": ["deal300", "deal201"]
-    }
-  },
-  {
-    "intent": "adjustDeals",
-    "op": "replace",
-    "path": "/imp/2/deals/400",
-    "value": {
-      "AdjustDealPayload": {
-        "bidfloor": 5.00,
-        "wadomain": ["adomain.com"]
-      }
-    }
-  },
-  {
-    "intent": "adjustDeals",
-    "op": "replace",
-    "path": "/imp/1/deals/500",
-    "value": {
-      "AdjustDealPayload": {
-        "bidfloor": 8.00
-      }
-    }
-  }
-]
-```
+For the mutation message format, see [agenticrtbframework.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/agenticrtbframework.proto) and the [Example Mutation Response](https://github.com/IABTechLab/ARTF-SDK/blob/dev/getting-started/README.md#example-mutation-response) in the ARTF SDK. Sample bid requests with multiple impressions and deals are in the SDK's [json](https://github.com/IABTechLab/ARTF-SDK/tree/dev/json) folder.
 
 ### Manifest - Container.json
 
-This is an example of a container JSON. Note that this is associated with the metadata for the docker image for transmission.
+The container manifest (Container.json) is associated with the metadata for the docker image for transmission.
 
 The manifest may be stored as a string with the container label `com.iabtechlab.artf.descriptor` with a Base64 value and do not include any secrets within it.
 
 The container version may also be stored as a string with the container label `com.iabtechlab.artf.container-version`.
 
-```json
-{
-  "name": "openrtb-container-suite",
-  "version": "1.0.0",
-  "description": "Example container manifest for OpenRTB and Digital Advertising use cases",
-  "image": {
-    "repository": "registry.example.com/rtb/auction-container",
-    "tag": "v1.0.5",
-    "digest": "sha256:abc123def4567890"
-  },
-  "resources": {
-    "cpu": "500m",
-    "memory": "256Mi"
-  },
-  "intents": [
-    {
-      "name": "bidResponseGeneration",
-      "description": "Generate bid responses in real time based on request data"
-    },
-    {
-      "name": "bidValuation",
-      "description": "Evaluate incoming bid requests and determine bid amount"
-    },
-    {
-      "name": "bidRequestModification",
-      "description": "Propose mutations to a bid request prior to auction execution"
-    },
-    {
-      "name": "auctionOrchestration",
-      "description": "Route or prioritize bid requests across multiple buyers"
-    },
-    {
-      "name": "metadataEnhancement",
-      "description": "Insert or modify auction metadata such as fraud or viewability signals"
-    },
-    {
-      "name": "dynamicDealCuration",
-      "description": "Curate deals in real time, optimize margins or enforce dynamic inclusion/exclusion lists"
-    },
-    {
-      "name": "audienceSegmentation",
-      "description": "Activate or enrich user cohorts and audience segments"
-    }
-  ],
-  "dependencies": {
-    "fraudDetectionService": {
-      "service": "fraud-svc",
-      "ENV_VARIABLE": "FRAUD_URL"
-    },
-    "audienceService": {
-      "host": "audience-svc",
-      "port": 9010
-    }
-  },
-  "health": {
-    "livenessProbe": {
-      "httpGet": {
-        "path": "/health/live",
-        "port": 8080
-      },
-      "initialDelaySeconds": 10,
-      "periodSeconds": 5
-    },
-    "readinessProbe": {
-      "httpGet": {
-        "path": "/health/ready",
-        "port": 8080
-      },
-      "initialDelaySeconds": 5,
-      "periodSeconds": 5
-    }
-  },
-  "security": {
-    "runAsNonRoot": true,
-    "dropCapabilities": ["NET_ADMIN", "SYS_PTRACE"],
-    "networkPolicies": {
-      "ingress": ["fraud-svc", "audience-svc"],
-      "egress": ["logging-svc"]
-    }
-  },
-  "maintainers": [
-    {
-      "name": "IAB Tech Lab Example Team",
-      "email": "support@iabtechlab.com"
-    }
-  ]
-}
-```
+A manifest describes the container's `name`, `version` and `description`; its `image` (repository, tag and digest); `resources` (CPU and memory); the `intents` it supports; its `dependencies` on other services; `health` (liveness and readiness probes); `security` settings (run as non-root, dropped capabilities and network policies); and `maintainers`.
+
+An example manifest is in the [Agent Manifest](https://github.com/IABTechLab/ARTF-SDK/blob/dev/getting-started/README.md#agent-manifest) section of the ARTF SDK getting-started guide, and the SDK's [Go](https://github.com/IABTechLab/ARTF-SDK/blob/dev/go/Dockerfile) and [Rust](https://github.com/IABTechLab/ARTF-SDK/blob/dev/rust/Dockerfile) Dockerfiles attach one to the container image as a label.
 
 ---
 

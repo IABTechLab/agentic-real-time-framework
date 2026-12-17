@@ -19,16 +19,16 @@ Non-normative guidance for implementers of the [Agentic Real Time Framework spec
    - [ADD_CIDS](#add_cids)
    - [ADD_EMBEDDINGS](#add_embeddings)
 4. [JSON Examples](#json-examples)
-   - [banner-basic.json](implementation/samples/banner-basic.json)
-   - [bid-shading.json](implementation/samples/bid-shading.json)
-   - [multi-impression.json](implementation/samples/multi-impression.json)
-   - [native-ad.json](implementation/samples/native-ad.json)
-   - [video-deals.json](implementation/samples/video-deals.json)
+   - [banner-basic.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/banner-basic.json)
+   - [bid-shading.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/bid-shading.json)
+   - [multi-impression.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/multi-impression.json)
+   - [native-ad.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/native-ad.json)
+   - [video-deals.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/video-deals.json)
 5. [Scripts](#scripts)
-   - [generate.sh](implementation/scripts/generate.sh)
+   - [generate.sh](https://github.com/IABTechLab/ARTF-SDK/blob/dev/scripts/generate.sh)
 6. [Example Implementations](#example-implementations)
-   - [Go](implementation/examples/golang)
-   - [Rust](implementation/examples/rust)
+   - [Go](https://github.com/IABTechLab/ARTF-SDK/tree/dev/go)
+   - [Rust](https://github.com/IABTechLab/ARTF-SDK/tree/dev/rust)
 7. [Protocol Buffers](#protocol-buffers)
 
 
@@ -1486,38 +1486,38 @@ Attaches user data segments carrying Agentic Audiences embeddings.
 
 ## JSON Examples
 
-Sample ORTB payloads for testing. The Rust tests in [`examples/rust/src/sample_tests.rs`](implementation/examples/rust/src/sample_tests.rs) load these files directly.
+Sample ORTB payloads for testing, maintained in the ARTF SDK's [json](https://github.com/IABTechLab/ARTF-SDK/tree/dev/json) folder. The Rust tests in [`rust/src/sample_tests.rs`](https://github.com/IABTechLab/ARTF-SDK/blob/dev/rust/src/sample_tests.rs) load these files directly.
 
-- [banner-basic.json](implementation/samples/banner-basic.json)
-- [bid-shading.json](implementation/samples/bid-shading.json)
-- [multi-impression.json](implementation/samples/multi-impression.json)
-- [native-ad.json](implementation/samples/native-ad.json)
-- [video-deals.json](implementation/samples/video-deals.json)
+- [banner-basic.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/banner-basic.json)
+- [bid-shading.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/bid-shading.json)
+- [multi-impression.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/multi-impression.json)
+- [native-ad.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/native-ad.json)
+- [video-deals.json](https://github.com/IABTechLab/ARTF-SDK/blob/dev/json/video-deals.json)
 
 
 ---
 
 ## Scripts
 
-Build and utility scripts.
+Build and utility scripts, maintained in the ARTF SDK.
 
-- [generate.sh](implementation/scripts/generate.sh) — generates protobuf bindings for one or more target languages (run via `make -C implementation generate`).
+- [generate.sh](https://github.com/IABTechLab/ARTF-SDK/blob/dev/scripts/generate.sh) — generates protobuf bindings for one or more target languages (run via `make generate` from the ARTF SDK root).
 
 ---
 
 ## Example Implementations
 
-Reference implementations of the framework. Each has its own README with build and run instructions.
+Reference implementations of the framework, maintained in the ARTF SDK. Each has its own README with build and run instructions.
 
-- [Go](implementation/examples/golang) — gRPC, MCP and web interfaces (see [Go Implementation](#go-implementation) and [MCP Integration](#mcp-integration))
-- [Rust](implementation/examples/rust)
+- [Go](https://github.com/IABTechLab/ARTF-SDK/tree/dev/go) — gRPC, MCP and web interfaces (see [Go Implementation](#go-implementation) and [MCP Integration](#mcp-integration))
+- [Rust](https://github.com/IABTechLab/ARTF-SDK/tree/dev/rust)
 
 ---
 
 ## Protocol Buffers
 
-The gRPC/protobuf definitions of the framework's services and messages.
+The gRPC/protobuf definitions of the framework's services and messages, maintained in the ARTF SDK.
 
-- [agenticrtbframework.proto](implementation/proto/agenticrtbframework.proto)
-- [agenticrtbframeworkservices.proto](implementation/proto/agenticrtbframeworkservices.proto)
-- [openrtb.proto](implementation/proto/com/iabtechlab/openrtb/v2/openrtb.proto) — OpenRTB v2.6 messages
+- [agenticrtbframework.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/agenticrtbframework.proto)
+- [agenticrtbframeworkservices.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/agenticrtbframeworkservices.proto)
+- [openrtb.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/com/iabtechlab/openrtb/v2/openrtb.proto) — OpenRTB v2.6 messages
