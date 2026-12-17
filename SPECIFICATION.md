@@ -324,7 +324,47 @@ See [Example Mutation Response](https://github.com/IABTechLab/ARTF-SDK/blob/dev/
 
 Endpoints may return multiple mutations. If so, each mutation is evaluated separately. Note that there is no support for transactions across multiple mutations. Any mutation here may be accepted or rejected independently of other mutations.
 
-For the mutation message format, see [agenticrtbframework.proto](https://github.com/IABTechLab/ARTF-SDK/blob/dev/proto/agenticrtbframework.proto) and the [Example Mutation Response](https://github.com/IABTechLab/ARTF-SDK/blob/dev/getting-started/README.md#example-mutation-response) in the ARTF SDK. Sample bid requests with multiple impressions and deals are in the SDK's [json](https://github.com/IABTechLab/ARTF-SDK/tree/dev/json) folder.
+```json
+[
+  {
+    "intent": "expireDeals",
+    "op": "remove",
+    "path": "/imp/1",
+    "value": {
+      "IDsPayload": ["deal100", "deal200"]
+    }
+  },
+  {
+    "intent": "activateDeals",
+    "op": "add",
+    "path": "/imp/1",
+    "value": {
+      "IDsPayload": ["deal300", "deal201"]
+    }
+  },
+  {
+    "intent": "adjustDeals",
+    "op": "replace",
+    "path": "/imp/2/deals/400",
+    "value": {
+      "AdjustDealPayload": {
+        "bidfloor": 5.00,
+        "wadomain": ["adomain.com"]
+      }
+    }
+  },
+  {
+    "intent": "adjustDeals",
+    "op": "replace",
+    "path": "/imp/1/deals/500",
+    "value": {
+      "AdjustDealPayload": {
+        "bidfloor": 8.00
+      }
+    }
+  }
+]
+```
 
 ### Manifest - Container.json
 
@@ -336,7 +376,7 @@ The container version may also be stored as a string with the container label `c
 
 A manifest describes the container's `name`, `version` and `description`; its `image` (repository, tag and digest); `resources` (CPU and memory); the `intents` it supports; its `dependencies` on other services; `health` (liveness and readiness probes); `security` settings (run as non-root, dropped capabilities and network policies); and `maintainers`.
 
-An example manifest is in the [Agent Manifest](https://github.com/IABTechLab/ARTF-SDK/blob/dev/getting-started/README.md#agent-manifest) section of the ARTF SDK getting-started guide, and the SDK's [Go](https://github.com/IABTechLab/ARTF-SDK/blob/dev/go/Dockerfile) and [Rust](https://github.com/IABTechLab/ARTF-SDK/blob/dev/rust/Dockerfile) Dockerfiles attach one to the container image as a label.
+The manifest may also be provided as plain JSON. See the [Agent Manifest](https://github.com/IABTechLab/ARTF-SDK/blob/dev/getting-started/README.md#agent-manifest) section of the ARTF SDK getting-started guide for a JSON example; the SDK's [Go](https://github.com/IABTechLab/ARTF-SDK/blob/dev/go/Dockerfile) and [Rust](https://github.com/IABTechLab/ARTF-SDK/blob/dev/rust/Dockerfile) Dockerfiles attach a JSON manifest to the container image as a label.
 
 ---
 
